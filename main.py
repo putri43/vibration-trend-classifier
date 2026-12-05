@@ -1,7 +1,7 @@
 import json,os,glob
 from statistics import median as m
 def s(t,v):
- n=len(t);y=sorted(v);M=y[n//2];r=1.;b=-1
+ n=len(t);y=sorted(v);M=y[n//2];r=1;b=-1
  for i in range(n-1):q=y[i+1]/y[i]if 0<y[i]<M else 1;r,b=(q,i)if q>r else(r,b)
  if r>1.5 and m(y[:b+1])<M/3:a=[x for x in zip(t,v)if x[1]>y[b]]
  else:a=list(zip(t,v))
@@ -25,4 +25,4 @@ I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/out
 os.makedirs(O,exist_ok=True)
 for g in sorted(glob.glob(I+'/*.in')):
  d=json.load(open(g));l,o=s(d['timestamps'],d['values'])
- open(O+'/'+g.split('/')[-1][:-3]+'.out','w').write(json.dumps({'label':['insufficient_data','no_change','spike_recovery','sustained_rise','step_stable'][l],'onset_time':o}))
+ open(O+'/'+g.split('/')[-1][:-3]+'.out','w').write(json.dumps({'label':'insufficient_data no_change spike_recovery sustained_rise step_stable'.split()[l],'onset_time':o}))
