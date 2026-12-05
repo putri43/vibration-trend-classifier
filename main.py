@@ -8,7 +8,7 @@ def s(t,v):
  p,q=zip(*a);n=len(a)
  if n<15 or p[-1]-p[0]<14:return 0,None
  k=max(3,n//5);A=m(q[:k]);B=m(q[-k:]);C=m(sorted(q)[-5:]);c=1.3*A
- f=lambda U,w=10:next((((p[i-1]+p[i])/2,i)for i in range(1,n-w)if q[i]>U and m(q[i:i+w])>U),(None,-1))
+ f=lambda U,w=10 if n>=40 else max(3,n//6):next((((p[i-1]+p[i])/2,i)for i in range(1,n-w)if q[i]>U and m(q[i:i+w])>U),(None,-1))
  j=n-1
  while j>=0 and q[j]>c:j-=1
  if 2<=n-1-j<=5 and j>=1 and p[-1]-(p[j]+p[j+1])/2<7:
@@ -17,7 +17,7 @@ def s(t,v):
   o,i=f(c,3)
   if i>=1 and n-i>=7 and p[-1]-p[i]>=14:return 2,o
  if B<1.15*A:return 1,None
- o,i=f(c if B>=c else(A+B)/2)
+ o,i=f(min(c,(A+B)/2))
  if i<1 or i<6 or p[i-1]-p[0]<10 or n-i<7 or p[-1]-p[i]<14:return 1,None
  z=q[i:];h=max(1,len(z)//3)
  return(3 if m(z[-h:])>1.25*m(z[:h])else 4),o
